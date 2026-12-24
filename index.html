@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Éclosion — Rasika Shinde</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="museum.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<main><canvas role="img" aria-label="Éclosion — The Art of Silent Curiosity. A museum drawing blooms into colour around a marble dancer reaching toward a golden tree, flanked by six miniature galleries."></canvas></main>
+<button type="button" aria-label="Skip to colour"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5L12 10L4 15ZM15 5V15"/></svg><span>Skip</span></button>
+<nav aria-label="Explore the six galleries" class="areas" hidden><button id="portal" type="button" aria-label="Meet the Engineer" aria-haspopup="dialog"></button></nav>
+<div class="legend"><div hidden class="whisper">Every room holds a part of me.</div>
+<div class="caption" aria-live="polite"><em></em><small></small></div></div>
+<section id="portrait" role="dialog" aria-modal="true" aria-labelledby="person" hidden>
+<div class="spread">
+ <div class="frame"><canvas id="figure" role="img" aria-label="A marble dancer reaches for a gilded leaf. New leaves open above her." width="1024" height="1536"></canvas></div>
+ <div class="story">
+ <div class="kicker">The Engineer</div>
+ <h1 id="person">Rasika <i>Shinde</i></h1>
+ <svg class="sprig" viewBox="0 0 158 30" aria-hidden="true"><path d="M0 15h105c17 0 29-2 42-10M106 15Q117 1 126 3Q120 13 106 15M115 15Q129 15 137 26Q124 25 115 15M131 12Q134 4 140 2Q139 8 131 12M141 8Q151 0 157 5Q152 9 141 8M86 15l-5 -4 -5 4 5 4Z"/></svg>
+ <div class="words"></div>
+ <button class="again" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg>Watch again</button>
+ </div>
+</div>
+<button type="button" class="return"><svg viewBox="0 0 25 18" aria-hidden="true"><path d="M24 9H2L9 2M2 9L9 16"/></svg>Return to museum</button>
+</section>
+<script src="content.js"></script>
+<button id="guide" hidden aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12"/></svg>Gallery index</button>
+<dialog id="gallery" aria-label="Museum galleries"></dialog>
+<script src="museum.js"></script>
+<script src="rooms.js"></script>
+</body>
+</html>
