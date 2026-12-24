@@ -1,31 +1,22 @@
 const drawing=new Image(),museum=new Image()
 drawing.src="media/sketch.webp"
-museum.src="media/museum.webp"
+museum.src="media/manuscript.png"
 const screenCanvas=document.querySelector('canvas'),view=screenCanvas.getContext('2d',{alpha:false}),button=document.querySelector('button')
 const W=1672,H=941,end=11.6
 const ease=(a,b,t)=>{const p=Math.min(1,Math.max(0,(t-a)/(b-a)));return p*p*(3-2*p)}
 function layer(w,h){const a=document.createElement('canvas');a.width=w;a.height=h;return a.getContext('2d')}
-const wash=layer(558,314),pixels=wash.createImageData(558,314),front=layer(W,H),ink=layer(W,H),full=layer(W,H)
+const wash=layer(558,314),pixels=wash.createImageData(558,314),front=layer(W,H),ink=layer(W,H)
+// Register the opening sketch and the original interactive model to the printed elevation.
+const sketch={x:39,y:-66,sx:797/836,sy:.962}
+const model={x:267,y:86,sx:569/768,sy:729/990}
+function applyRegistration(r){view.translate(r.x,r.y);view.scale(r.sx,r.sy)}
 const times=new Float32Array(558*314), widths=new Float32Array(times.length)
 const spots=[[880,509],[843,472],[830,438],[793,431],[779,467],[739,503],[743,585],[936,501],[927,452],[915,578]]
 const lamps=[[352,560],[635,560],[1034,556],[1320,556],[577,374],[1165,373],[356,735],[625,731],[1043,734],[1319,733]]
 function build(){
  ink.drawImage(drawing,0,0,W,H)
- // Register both elevations to a common architectural baseline.
- full.drawImage(museum,244,159,1184,783)
- // Feather the backdrop outside the roof and plinth, without touching the façade.
- const edge=full.getImageData(0,0,W,H)
- for(let y=159;y<H;y++)for(let x=244;x<1428;x++){
-  const d=Math.abs(x-836),roof=Math.min(163+d*.22,264-62*(1-ease(20,86,Math.abs(d-510))))
-  const a=ease(0,Math.max(3,Math.min(45,roof-159)),y-roof+Math.min(45,roof-159))*ease(0,29,592-d)*ease(0,22,H-1-y)
-  const p=4*(y*W+x)
-  const outside=y<277||d>540||y>915
-  const blue=outside ? ease(-3,11,edge.data[p+2]-edge.data[p]) : 0
-  edge.data[p+3]*=a*(1-blue)
- }
- full.putImageData(edge,0,0)
  for(let j=0,i=0;j<314;j++)for(let k=0;k<558;k++,i++){
-  const x=k*3,y=j*3,d=Math.abs(x-836)
+  const x=(k*3-sketch.x)/sketch.sx,y=(j*3-sketch.y)/sketch.sy,d=Math.abs(x-836)
   const noise=.135*Math.sin(x*.033+y*.012)*Math.sin(y*.047)+.055*Math.sin(x*.09-y*.082)+.033*Math.cos(y*.19+x*.24)
   const core=2.36+Math.hypot((x-880)*1.06,(y-509)*.86)*.0085
   const rooms=4.85+Math.max(0,d-160)*.008+Math.abs(y-573)*.0048+.18*Math.sin(y*.011)
@@ -53,29 +44,88 @@ function paperEdge(ctx){
  }
  ctx.restore()
 }
+// On portrait screens the side studies move into the unused spaces above and below.
+function marginStudy(x,y,w,h,cx,cy,height){
+ const stamp=layer(w,h)
+ stamp.drawImage(museum,x,y,w,h,0,0,w,h)
+ stamp.globalCompositeOperation='destination-in'
+ for(const horizontal of [true,false]){
+  const mask=stamp.createLinearGradient(0,0,horizontal?w:0,horizontal?0:h)
+  for(const [p,c] of [[0,'transparent'],[.14,'black'],[.86,'black'],[1,'transparent']])mask.addColorStop(p,c)
+  stamp.fillStyle=mask;stamp.fillRect(0,0,w,h)
+ }
+ const width=height*w/h
+ sheet.drawImage(stamp.canvas,cx-width/2,cy-height/2,width,height)
+}
+// On other aspect ratios, blend the margins into one continuous sheet.
+const sheet=layer(1,1), plateArt=layer(W,H)
+let marginAxis=''
+function prepareSheet(cw,ch){
+ const axis=cw/ch>W/H?'x':'y'
+ if(marginAxis===axis&&sheet.canvas.width===cw&&sheet.canvas.height===ch)return
+ marginAxis=axis
+ sheet.canvas.width=cw;sheet.canvas.height=ch
+ const wash=sheet.createRadialGradient(cw/2,ch/2,0,cw/2,ch/2,Math.hypot(cw,ch)/2)
+ wash.addColorStop(0,'#fff4e0');wash.addColorStop(.68,'#fae6cd');wash.addColorStop(1,'#ebc89e')
+ sheet.fillStyle=wash;sheet.fillRect(0,0,cw,ch)
+ // Layer fine fibres and broad changes in tone, generated once per size.
+ let seed=179
+ for(const [size,opacity] of [[42,.09],[11,.09],[2,.115],[1,.105]]){
+  const w=Math.ceil(cw/size),h=Math.ceil(ch/size),grain=layer(w,h)
+  const pixels=grain.createImageData(w,h),values=new Uint32Array(pixels.data.buffer)
+  for(let i=0;i<values.length;i++){
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0
+   values[i]=(seed&0xff000000)|0x0033567c
+  }
+  grain.putImageData(pixels,0,0)
+  sheet.globalAlpha=opacity;sheet.globalCompositeOperation='soft-light'
+  sheet.drawImage(grain.canvas,0,0,cw,ch)
+ }
+ if(cw/ch<.83){
+  const gap=(ch-cw*H/1140)/2
+  const size=Math.min(cw*.46,gap*.8)
+  sheet.globalCompositeOperation='source-over';sheet.globalAlpha=.85
+  marginStudy(16,226,270,377,cw*.24,gap*.48,size)
+  marginStudy(1390,136,280,350,cw*.77,gap*.48,size)
+  const lower=Math.min(size*.72,gap*.48)
+  sheet.globalAlpha=.72
+  marginStudy(25,566,246,205,cw*.23,ch-gap*.48,lower*.79)
+  marginStudy(1395,460,265,302,cw*.77,ch-gap*.48,lower)
+ }
+ plateArt.clearRect(0,0,W,H);plateArt.drawImage(museum,0,0,W,H)
+ const edge=plateArt.createLinearGradient(0,0,axis==='x'?W:0,axis==='y'?H:0)
+ const depth=axis==='y'?.08:.018
+ for(const [offset,alpha] of [[0,0],[depth,1],[1-depth,1],[1,0]])edge.addColorStop(offset,'rgba(0,0,0,'+alpha+')')
+ plateArt.save();plateArt.globalCompositeOperation='destination-in'
+ plateArt.fillStyle=edge;plateArt.fillRect(0,0,W,H);plateArt.restore()
+}
 function paint(t){
  const cw=screenCanvas.width,ch=screenCanvas.height
- const move=ease(6.2,11.6,t),sky=ease(7.9,11.55,t)
- const scale=Math.min(cw/(cw/ch<1.25?1195:1290),ch/1018)*(1+move*.034)
- view.setTransform(scale,0,0,scale,cw*.5-836*scale,ch*.5-(470+move*80)*scale)
+ const move=ease(6.2,end,t),paper=ease(8.3,end,t)
+ const start=Math.min(cw/(cw/ch<1.25?1195:1290),ch/1018)/sketch.sy
+ const fit=Math.min(cw/(1140+(W-1140)*ease(.83,1.38,cw/ch)),ch/H)
+ const scale=start+(fit-start)*move
+ const centerY=(470*sketch.sy+sketch.y)*(1-move)+H*.5*move
+ view.setTransform(scale,0,0,scale,cw*.5-W*.5*scale,ch*.5-centerY*scale)
  view.fillStyle='#fbf1e3';view.fillRect(-10000,-10000,20000,20000)
- view.globalAlpha=sky
- const haze=view.createLinearGradient(0,110,0,940)
- haze.addColorStop(0,'#c4d2dd');haze.addColorStop(.5,'#c6d1dc');haze.addColorStop(1,'#afbdca')
- view.fillStyle=haze;view.fillRect(-10000,-10000,20000,20000)
- const pool=view.createRadialGradient(836,492,100,836,492,990)
- pool.addColorStop(0,'rgba(255,251,233,.6)');pool.addColorStop(1,'rgba(255,255,255,0)')
- view.fillStyle=pool;view.fillRect(-300,-600,2350,2200)
- view.globalAlpha=sky
- view.save();view.translate(836,940);view.scale(1,.073)
- const shadow=view.createRadialGradient(0,0,0,0,0,570)
- shadow.addColorStop(0,'rgba(50,61,82,.22)');shadow.addColorStop(1,'rgba(50,61,82,0)')
- view.fillStyle=shadow;view.fillRect(-570,-570,1140,1140);view.restore()
- view.globalAlpha=1-sky
+ const extended=Math.abs(cw/ch-W/H)>.006
+ if(extended&&t>1.72)prepareSheet(cw,ch)
+ const scene=extended?plateArt.canvas:museum
+ if(extended&&paper>0){
+  view.save();view.resetTransform();view.globalAlpha=paper
+  view.drawImage(sheet.canvas,0,0);view.restore()
+ }
+ if(t>=end){
+  view.drawImage(scene,0,0,W,H)
+  return
+ }
+ view.save()
+ applyRegistration(sketch)
+ view.globalAlpha=1-paper
  view.drawImage(ink.canvas,0,130,W,H-130,0,130,W,H-130)
  view.globalAlpha=1-ease(5.9,7.8,t)
  view.drawImage(ink.canvas,0,0,W,130,0,0,W,130)
- view.globalAlpha=1
+ view.restore()
  if(t>1.72){
   const data=pixels.data
   for(let i=0;i<times.length;i++){
@@ -84,13 +134,15 @@ function paint(t){
   }
   wash.putImageData(pixels,0,0)
   front.clearRect(0,0,W,H)
-  front.drawImage(full.canvas,0,0)
+  front.drawImage(scene,0,0,W,H)
   front.globalCompositeOperation='destination-in'
   front.drawImage(wash.canvas,0,0,W,H)
   front.globalCompositeOperation='source-over'
 
   view.drawImage(front.canvas,0,0)
  }
+ view.save()
+ applyRegistration(sketch)
  view.globalCompositeOperation='screen'
  for(let i=0;i<spots.length;i++){
   const [x,y]=spots[i],a=1.8+i*.17
@@ -101,7 +153,7 @@ function paint(t){
   const a=6.25+(i<4?0:i<6?1.34:1.85)
   glow(x,y,42,.44*ease(a,a+1.2,t)*(1-.7*ease(a+1.3,a+3,t)))
  })
- view.globalCompositeOperation='source-over'
+ view.restore()
 }
 const halls=[
  ['The Study','About me',128,234,395,198,1.3],
@@ -150,15 +202,15 @@ function choose(id){
 function unpin(){pointed=pinned=focusId=-1;choose(-1)}
 screenCanvas.addEventListener('pointerdown',unpin)
 function locate(){
- const k=matrix().a,px=innerWidth/screenCanvas.width,py=innerHeight/screenCanvas.height
- const mapX=x=>(screenCanvas.width*.5+(x-768)*k*1184/1536)*px
- const mapY=y=>(screenCanvas.height*.5+(159-550+y*783/1024)*k)*py
+ const m=matrix(),px=innerWidth/screenCanvas.width,py=innerHeight/screenCanvas.height
+ const mapX=x=>(m.e+(model.x+x*model.sx)*m.a)*px
+ const mapY=y=>(m.f+(model.y+y*model.sy)*m.d)*py
  halls.forEach(([, ,x,y,w,h],i)=>{
   Object.assign(tiles[i].style,{left:mapX(x)+'px',top:mapY(y)+'px',width:mapX(w)-mapX(0)+'px',height:mapY(h)-mapY(0)+'px'})
  })
  positionPortal(mapX,mapY)
- const baseline=mapY(990),below=innerHeight-baseline
- document.querySelector('.legend').style.top=(baseline+Math.min(Math.max(50,innerHeight*.082),below*.53))+'px'
+ const ruler=(m.f+854*m.d)*py
+ document.querySelector('.legend').style.top=(ruler+Math.min(56,(innerHeight-ruler)*.56))+'px'
 }
 function cacheStill(){
  still.canvas.width=screenCanvas.width;still.canvas.height=screenCanvas.height
@@ -198,7 +250,7 @@ function drawer(t){
   shape([[x+p+4,y+q],[x+p+40,y+q],[x+p+42,y+q+dy*.19],[x+p+6,y+q+dy*.19]],['#f7e1af','#c6a37d','#e4be7d'][j])
  }
  view.save();view.shadowColor='#180a06';view.shadowBlur=5*f;view.shadowOffsetY=f*5
- view.drawImage(museum,x,y,w,h,x+dx,y+dy,w,h);view.restore()
+ view.drawImage(museum,model.x+x*model.sx,model.y+y*model.sy,w*model.sx,h*model.sy,x+dx,y+dy,w,h);view.restore()
  gleam(x+dx+24,y+dy+8,9,pulse(t,.3,1.4,1.5,2.5))
  light(x+24,y,61,f*.32)
 }
@@ -295,7 +347,7 @@ function mirrors(t){
 const gestures=[drawer,leaf,bottles,spheres,mirrors,chalk]
 function renderFX(){
  view.save();view.resetTransform();view.drawImage(still.canvas,0,0);view.restore()
- view.save();view.translate(244,159);view.scale(1184/1536,783/1024)
+ view.save();applyRegistration(model)
  halls.forEach(([, ,x,y,w,h,offset],i)=>{
   const a=strength[i]
   view.save()
@@ -543,8 +595,8 @@ function camera(p){
  view.scale(z,z);view.translate(-cw*.5,-ch*.5-36*k*e)
  view.drawImage(still.canvas,0,0)
  view.translate(cw*.5,ch*.5)
- view.scale(k,k);view.translate(-836,-550)
- view.translate(244,159);view.scale(1184/1536,783/1024)
+ view.scale(k,k);view.translate(-W/2,-H/2)
+ applyRegistration(model)
  focusTree(.28+.72*ease(0,.75,p),age+p*2.5)
  view.restore()
 }

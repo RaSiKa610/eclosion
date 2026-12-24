@@ -10,8 +10,8 @@ const html = read('index.html')
     (_, file) => '<style>\n' + read(file) + '</style>')
   .replace(/<script src="([\w.-]+\.js)"><\/script>/g,
     (_, file) => '<script>\n' + read(file) + '</script>')
-  .replace(/media\/[\w-]+\.webp/g, path =>
-    'data:image/webp;base64,' + readFileSync(resolve(root, path)).toString('base64'))
+  .replace(/media\/[\w-]+\.(webp|png)/g, (path, type) =>
+    'data:image/' + type + ';base64,' + readFileSync(resolve(root, path)).toString('base64'))
 
 mkdirSync(destination, { recursive: true })
 writeFileSync(resolve(destination, 'Eclosion.html'), html)
