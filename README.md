@@ -1,38 +1,23 @@
-# Éclosion
+<p align="center">
+  <img src="media/invitation.png" width="100%" alt="Éclosion — The Art of Silent Curiosity. Admit one. Valid for as long as curiosity remains. ">
+</p>
 
-*The art of silent curiosity*
+<p align="center"><em>Every curious mind is welcome.</em></p>
 
-Rasika Shinde’s portfolio is a miniature museum. A pencil drawing slowly fills with colour around a dancer and a golden tree. Choose the dancer to meet the engineer, or visit any of the six galleries.
+I’m **Rasika Shinde**, a computer engineering student in Mumbai. One of my favourite things about museums is how quiet a room can be when everyone in it is curious.
 
-![The six galleries surrounding a dancer and a golden tree](media/museum.webp)
+I built **Éclosion** to share my work in software development and machine learning. I also tucked away a few things about myself that never quite fit on a résumé.
 
-The Study holds personal stories in a cabinet of curiosities. The Atelier opens a book of software projects. The Library collects skills and education, and the Observatory presents machine learning work. The Music Salon and the Laboratory explore creative interests and experiments.
+<p align="center"><strong>Enter the Museum</strong> &nbsp;·&nbsp; <em>Opening soon</em></p>
 
-## Run locally
+## Behind the museum
 
-The site uses HTML, CSS, JavaScript and Canvas. It needs no framework or build step. From the repository root, start a static server.
+I built the museum with **HTML, CSS and vanilla JavaScript**. Here are three details you might notice on a second visit.
 
-```sh
-python -m http.server 8000 --bind 127.0.0.1
-```
+- **Colour.** I used the Canvas 2D API to give each part of the opening illustration its own moment to come to life.
+- **Paper.** Each page has two printed sides. CSS 3D transforms turn them together so the words stay on the paper, even halfway through a turn.
+- **Pace.** Visitors can explore by keyboard, skip the opening, or use their device’s reduced motion setting.
 
-Open [the museum](http://127.0.0.1:8000/) or [skip the opening](http://127.0.0.1:8000/#museum). Use a local server so the browser can read the illustration pixels for the opening animation.
+---
 
-## Explore
-
-- Press Escape to skip the opening or leave a gallery.
-- Use the gallery index for direct access to each room.
-- In the Atelier, use the left and right arrow keys to turn the pages. The final spread includes a link back to the first project.
-
-## Edit the collection
-
-| Files | Contents |
-| --- | --- |
-| `content.js` | Portfolio text, project details, links and the closing note |
-| `index.html`, `museum.js`, `museum.css` | Opening sequence, dancer and museum navigation |
-| `rooms.js`, `gallery.css` | Room layouts, illustrations and interactions |
-| `media/` | Museum and gallery artwork |
-
-## Offline copy
-
-With Node.js installed, run `node tools/export.mjs` to create a self-contained `dist/Eclosion.html`. It opens directly in a browser without a local server. External links still need an internet connection.
+<p align="center"><a href="https://www.linkedin.com/in/rasika-shinde-895440346/">LinkedIn</a> &nbsp; · &nbsp; <a href="mailto:rasikashinde0610@gmail.com">Email Rasika</a></p>
