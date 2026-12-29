@@ -8,7 +8,8 @@ const roman=['I','II','III','IV','V','VI','VII']
 const fileMap={study:'media/study.webp',observatory:'media/observatory.webp',salon:'media/salon.webp',library:'media/library.webp'}
 const positions={
  study:[[12.6,40.2,37.4,19.6],[51.15,40.2,37.4,19.6],[12.6,61.6,37.4,19.6],[51.15,61.6,37.4,19.6]],
- library:[[9,24,19,50],[30,24,19,50],[51,24,19,50],[72,24,19,50]],
+ // Stained glass, gears, amethyst, constellation, then the book and sapling.
+ library:[[20,32,11,14],[28,46,13,11],[20,56,12,12],[30,24,11,12],[51,24,34,42]],
  observatory:[[6,18,42,60],[52,18,42,60]],salon:[[21,16,55,54],[84,39,15.7,38]]
 }
 let currentRoom=-1, chosen=0,lastTile=-1,starting=null
@@ -64,20 +65,32 @@ function listButtons(items){
 }
 function displayCase(room,key){
  const [,name,topic,hint]=rooms[currentRoom]
- const items=key==='library'?[...data[key],data.education]:data[key]
- const pieces=positions[key].map(([x,y,w,h],i)=>make('','select',i,'class="part" aria-label="'+escapeText(hint+' — '+items[i].label)+'" style="--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--h:'+h+'%;--bx:'+x*100/(100-w)+'%;--by:'+y*100/(100-h)+'%"')).join('')
- room.innerHTML='<div class="wall"><div><div class="artwork '+key+'">'+pieces+'</div><p class="hint">'+escapeText(hint)+'</p></div><div><div class="eyebrow">'+escapeText(topic)+'</div><h2>'+escapeText(name)+'</h2>'+listButtons(items)+'<div aria-live="polite" class="exhibit"></div></div></div>'
+ const library=key==='library'
+ const items=library?[...data.library,data.education]:data[key]
+ const objects=['Stained glass','Brass gears','Amethyst','Constellation','Education bottle']
+ const pieces=positions[key].map(([x,y,w,h],i)=>make('','select',i,'class="part" aria-label="'+escapeText(library?objects[i]+' — '+items[i].title:hint+' — '+items[i].label)+'" style="--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--h:'+h+'%;--bx:'+x*100/(100-w)+'%;--by:'+y*100/(100-h)+'%"')).join('')
+ const bottle=library?make('','skills',0,'class="part" aria-label="Skills bottle"'):''
+ const controls=library?'<div class="tabs">'+make('Skills','skills',0)+make(data.education.label,'select',data.library.length)+'</div><div class="skillChoices">'+listButtons(data.library)+'</div>':listButtons(items)
+ room.innerHTML='<div class="wall"><div><div class="artwork '+key+'">'+bottle+pieces+'</div><p class="hint">'+escapeText(hint)+'</p></div><div><div class="eyebrow">'+escapeText(topic)+'</div><h2>'+escapeText(name)+'</h2>'+controls+'<div aria-live="polite" class="exhibit"></div></div></div>'
  const art=room.querySelector('.artwork')
  art.style.backgroundImage='url("'+fileMap[key]+'")'
  if(key==='study')art.style.setProperty('--wood',art.style.backgroundImage)
  showItem(key,0)
 }
 function showItem(key,index){
- const entry=key==='library'&&index===4?data.education:data[key][index]
+ const entry=key==='library'&&index===data.library.length?data.education:data[key][index]
  chosen=index
  gallery.querySelectorAll('[data-select]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.select===index)))
  const exhibit=gallery.querySelector('.exhibit')
- if(key==='study'){
+ if(key==='library'){
+  const skills=entry!==data.education
+  gallery.querySelector('.skillChoices').hidden=!skills
+  gallery.querySelectorAll('[data-skills]').forEach(b=>{
+   if(skills)b.dataset.skills=index
+   b.setAttribute('aria-pressed',String(skills))
+  })
+ }
+ if(key==='study'||key==='library'){
   exhibit.tabIndex=0
   exhibit.setAttribute('role','region')
   exhibit.setAttribute('aria-label',entry.label)
@@ -207,6 +220,7 @@ gallery.addEventListener('click',ev=>{
  if('close' in d)gallery.close()
  if('engineer'in d){gallery.addEventListener('close',()=>openPortrait(),{once:true});gallery.close()}
  if('room'in d)showGallery(+d.room)
+ if('skills'in d)showItem('library',+d.skills)
  if('select'in d){const k=rooms[currentRoom][0];if(k==='atelier')turnBook(0,+d.select);else showItem(k,+d.select)}
  if('turn'in d)turnBook(+d.turn)
  if('restart'in d)turnBook(1,0)

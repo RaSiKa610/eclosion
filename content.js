@@ -47,7 +47,7 @@ window.collection = {
   rooms:[
     ["study","The Study","About me","Open a drawer"],
     ["atelier","The Atelier","Software engineering","Turn the pages"],
-    ["library","The Library","Education & skills","Choose a bottle"],
+    ["library","The Library","Education & skills","Choose a bottle or a treasure on the spiral"],
     ["observatory","The Observatory","Machine learning","Choose a sphere"],
     ["salon","The Music Salon","Beyond code","Explore the mirror or the guitar"],
     ["lab","The Laboratory","Research & experiments","Trace a path"]

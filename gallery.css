@@ -31,6 +31,22 @@ body.meeting #guide{color:#fff3d5}
 #gallery button.part:focus-visible{outline:2px dashed #ffe8b5;outline-offset:3px}
 #gallery .study button.part{background-image:var(--wood);background-size:267% 510%;background-position:var(--bx) var(--by);background-repeat:no-repeat}
 #gallery .study button.part[aria-pressed=true]{box-shadow:0 -5px 0 #150905,0 -7px 0 #a8672b,0 9px 15px #110600af;transform:translateY(5%) scale(1.025);z-index:1;filter:brightness(1.15)}
+#gallery .library [data-skills]{--x:18%;--y:8%;--w:25%;--h:69%}
+#gallery .library .part:before{background:radial-gradient(ellipse,#ffdf8866,transparent 72%);mix-blend-mode:screen}
+#gallery .library [data-skills]:before{background:radial-gradient(ellipse at 50% 97%,#ffda7e59,transparent 15%)}
+#gallery .library [data-select="4"]:before{background:radial-gradient(ellipse at 50% 66%,#ffda7e4d,transparent 51%)}
+#gallery .library [data-select]:not([data-select="4"]):before{inset:-18%}
+#gallery .library [data-skills]:after,#gallery .library [data-select="4"]:after{
+ content:"";position:absolute;top:8%;left:50%;width:3px;height:3px;border-radius:50%;background:#fff3ac;
+ box-shadow:-12px 4px 2px #ffda7a,8px -6px 1px #fff2ba,14px 10px 1px #ffd670,-4px -13px 1px #ffe5ae;
+ opacity:0;pointer-events:none
+}
+#gallery .library .part[aria-pressed=true]:after{animation:goldDust 1.5s ease-out}
+@keyframes goldDust{0%{opacity:0}25%{opacity:1}100%{opacity:0;transform:translateY(-24px) scale(1.5)}}
+#gallery[data-room=library] .tabs{margin-bottom:14px}
+#gallery .skillChoices .tabs{border:0;margin:0 0 10px;gap:0 clamp(10px,1.5vw,20px)}
+#gallery .skillChoices button{font-style:italic;min-height:36px}
+#gallery .skillChoices button[aria-pressed=true]:after{height:1px}
 #gallery .observatory .part:before{border-radius:50%;background:radial-gradient(ellipse,#fff0d126 10%,transparent 49%,#fff5bb28 62%,transparent 73%);animation:breathe 3s ease infinite}
 @keyframes breathe{50%{filter:brightness(1.42)}}
 #gallery .hint{font:italic 16px var(--reading);text-align:center;margin:22px 0 0;color:#ead0a8}
@@ -123,16 +139,19 @@ body.meeting #guide{color:#fff3d5}
 #gallery .tabs button{inset:auto} #gallery .bar button:focus:not(:focus-visible){outline:none} #gallery .artwork button.part{bottom:auto;right:auto} #gallery .board button{right:auto;bottom:auto} #gallery[open]{min-width:0} #gallery .bar b{pointer-events:none}
 @media(min-width:851px) and (min-aspect-ratio:1/1){.wall{grid-template-columns:minmax(0,min(46vw,max(400px,100vh - 266px),622px)) minmax(0,514px)}}
 
-/* The cabinet sets the row height. Only the open drawer's text can scroll. */
+/* Keep gallery headings still while the selected object's text changes. */
 @media(min-width:851px) and (aspect-ratio>1/1){
- #gallery[data-room=study] .wall>div:last-child{
+ #gallery:is([data-room=study],[data-room=library]) .wall>div:last-child{
   align-self:stretch;contain:size;display:flex;flex-direction:column;justify-content:center
  }
- #gallery[data-room=study] .exhibit{
+ #gallery[data-room=library] .wall>div:last-child{
+  justify-content:flex-start;padding-top:clamp(0px,30dvh - 230px,65px)
+ }
+ #gallery:is([data-room=study],[data-room=library]) .exhibit{
   flex:0 1 340px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none
  }
- #gallery[data-room=study] .exhibit::-webkit-scrollbar{display:none}
- #gallery[data-room=study] .entry h3{margin-top:0}
+ #gallery:is([data-room=study],[data-room=library]) .exhibit::-webkit-scrollbar{display:none}
+ #gallery:is([data-room=study],[data-room=library]) .entry h3{margin-top:0}
 }
 
 /* Overlapping pages reserve the tallest spread's space, even when it is closed. */
