@@ -1,0 +1,29 @@
+/* Local Latin faces. Each family’s SIL Open Font License is in fonts/. */
+@font-face {
+  font-family: "Cormorant Upright";
+  src: url("fonts/cormorantupright-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/ebgaramond-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/ebgaramond-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pinyon Script";
+  src: url("fonts/pinyonscript-normal.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --display: "Cormorant Upright", "Times New Roman", serif;
+  --reading: "EB Garamond", Georgia, serif;
+  --hand: "Pinyon Script", "Segoe Script", cursive;
+  --script: 400 clamp(26px, 2.4vw, 39px)/1.28 var(--hand);
+}

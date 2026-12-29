@@ -1,8 +1,8 @@
-#guide,#gallery button{transform:none;position:static;display:inline-flex;align-items:center;justify-content:center;opacity:1;line-height:1.25;font:italic 17px Georgia,serif;border:0;background:transparent;min-height:44px;padding:0;cursor:pointer;color:inherit;transition:color .24s,opacity .25s}
+#guide,#gallery button{transform:none;position:static;display:inline-flex;align-items:center;justify-content:center;opacity:1;line-height:1.25;font:italic 17px var(--reading);border:0;background:transparent;min-height:44px;padding:0;cursor:pointer;color:inherit;transition:color .24s,opacity .25s}
 #guide{position:fixed;left:clamp(12px,2vw,30px);bottom:max(8px,env(safe-area-inset-bottom));right:auto;gap:8px;padding:0 10px;color:#413a32}
 body.meeting #guide{color:#fff3d5}
 #guide svg{stroke-width:1.2;width:19px;height:19px}
-#gallery{margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;color:#fcf2dc;background:radial-gradient(ellipse at 26% 34%,#324b40,#142c28 65%,#0e211e);font:17px/1.55 Georgia,'Times New Roman',serif;--gold:#e6c38b;--rule:#d7b68655;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a68557 #172c26}
+#gallery{margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;color:#fcf2dc;background:radial-gradient(ellipse at 26% 34%,#324b40,#142c28 65%,#0e211e);font:17px/1.55 var(--reading);--gold:#e6c38b;--rule:#d7b68655;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a68557 #172c26}
 #gallery[open]{display:flex;flex-direction:column;animation:arrive .6s both}
 #gallery::backdrop{background:#14242085}
 #gallery[data-room=observatory]{background:radial-gradient(ellipse at 28% 38%,#213648,#101d2a 68%,#0a141c)}
@@ -13,13 +13,13 @@ body.meeting #guide{color:#fff3d5}
 #gallery :is(a,button):hover,.contactLine a:hover{color:white}
 #gallery :focus-visible,.contactLine a:focus-visible{outline:1px dashed #fff2ca;outline-offset:3px}
 #gallery .bar{display:flex;align-items:center;justify-content:space-between;gap:1em;z-index:3;position:relative;flex-shrink:0;min-height:70px;padding:8px 4vw;color:var(--gold);border-bottom:1px solid var(--rule)}
-.bar b{position:absolute;left:50%;transform:translateX(-50%);text-transform:uppercase;font:normal 15px Georgia;letter-spacing:.4em}
+.bar b{position:absolute;left:50%;transform:translateX(-50%);text-transform:uppercase;font:normal 15px var(--reading);letter-spacing:.4em}
 #gallery .bar button{gap:10px}
 .bar svg{width:22px}
 #gallery .room{margin:auto;width:min(92%,1230px);padding:34px 0;animation:arrive .55s ease-out both}
 .room h2,.room h3,.room p{margin:0;font-weight:normal}
-.room h2{font:normal clamp(38px,4.75vw,76px)/1.04 'Times New Roman',serif;letter-spacing:-.035em;text-wrap:balance}
-.eyebrow,.plate,.readout{font:normal 12px/1.5 Georgia,serif;color:var(--gold);text-transform:uppercase;letter-spacing:.18em}
+.room h2{font:500 clamp(38px,4.75vw,76px)/1.04 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.eyebrow,.plate,.readout{font:normal 12px/1.5 var(--reading);color:var(--gold);text-transform:uppercase;letter-spacing:.18em}
 .eyebrow{margin:0 0 10px}
 .wall{display:grid;grid-template-columns:minmax(0,min(47vw,73vh,622px)) minmax(0,514px);align-items:center;gap:clamp(24px,5vw,85px);justify-content:center}
 .artwork{position:relative;isolation:isolate;aspect-ratio:1;background-size:cover;box-shadow:0 18px 50px #060b0966,0 0 0 1px #caac738c;user-select:none}
@@ -33,22 +33,22 @@ body.meeting #guide{color:#fff3d5}
 #gallery .study button.part[aria-pressed=true]{box-shadow:0 -5px 0 #150905,0 -7px 0 #a8672b,0 9px 15px #110600af;transform:translateY(5%) scale(1.025);z-index:1;filter:brightness(1.15)}
 #gallery .observatory .part:before{border-radius:50%;background:radial-gradient(ellipse,#fff0d126 10%,transparent 49%,#fff5bb28 62%,transparent 73%);animation:breathe 3s ease infinite}
 @keyframes breathe{50%{filter:brightness(1.42)}}
-#gallery .hint{font:italic 16px Georgia;text-align:center;margin:22px 0 0;color:#ead0a8}
+#gallery .hint{font:italic 16px var(--reading);text-align:center;margin:22px 0 0;color:#ead0a8}
 .room .tabs{display:flex;flex-wrap:wrap;gap:3px 20px;margin:18px 0 24px;align-items:center;border-bottom:1px solid var(--rule)}
-#gallery .tabs button{font:16px Georgia;color:#dad8c9;position:relative;min-height:40px;line-height:1.2}
+#gallery .tabs button{font:16px var(--reading);color:#dad8c9;position:relative;min-height:40px;line-height:1.2}
 #gallery .tabs button[aria-pressed=true],#gallery .tabs button:hover{color:#ffdc9d}
 #gallery .tabs button[aria-pressed=true]:after{content:'';position:absolute;bottom:0;height:2px;width:100%;background:#e3bb78}
 .entry{animation:arrive .48s ease both}
-.entry h3,.graphCopy h3{font-size:clamp(25px,2.5vw,41px);font-style:italic;line-height:1.12;color:#f4d69e;margin:10px 0 18px}
-.entry p,.graphCopy p{color:#edeade;font:clamp(16px,1.36vw,20px)/1.6 Georgia,serif;margin:0 0 .9em;text-wrap:pretty}
+.entry h3,.graphCopy h3{font:var(--script);color:#f4d69e;margin:10px 0 18px}
+.entry p,.graphCopy p{color:#edeade;font:clamp(16px,1.36vw,20px)/1.6 var(--reading);margin:0 0 .9em;text-wrap:pretty}
 #gallery .meta{display:block;font-size:13px;text-transform:uppercase;color:var(--gold);letter-spacing:.09em;margin-bottom:16px}
-.room .contactLine,.contactLine{display:flex;flex-wrap:wrap;align-items:center;gap:21px;font:italic 16px Georgia;line-height:2;margin:12px 0;color:var(--gold)}
+.room .contactLine,.contactLine{display:flex;flex-wrap:wrap;align-items:center;gap:21px;font:italic 16px var(--reading);line-height:2;margin:12px 0;color:var(--gold)}
 #gallery .base{border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--gold);padding:10px 4vw;min-height:60px}
 #gallery .base button{text-align:right}
 #gallery .directory{max-width:910px;margin:auto}
 .directory .rows{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:0 5%}
 #gallery .rows button{justify-content:space-between;gap:14px;font-size:22px;border-top:1px solid var(--rule);text-align:left;min-height:78px}
-.rows small{color:#e2bf87;font:14px/1.3 Georgia;text-align:right}
+.rows small{color:#e2bf87;font:14px/1.3 var(--reading);text-align:right}
 #gallery .rows button:hover small{color:#fff}
 .directory .contactLine{margin-top:26px}
 .directory .contactLine strong{font-weight:normal}
@@ -60,21 +60,21 @@ body.meeting #guide{color:#fff3d5}
 .folio .description{background:linear-gradient(90deg,#c3a476,#f8eed3 8%,#fcf6e5 93%,#ecdbbb)}
 .folio .illustration{text-align:center;align-items:center}
 .folio .plate{color:#82522e;font-size:11px}
-.folio h3{font:clamp(26px,3vw,46px)/1.1 'Times New Roman',serif;letter-spacing:-.02em;margin:12px 0}
-.folio .paper p{font:clamp(16px,1.3vw,20px)/1.55 Georgia,serif;margin:0 0 16px;text-wrap:pretty}
-.folio .paper p.question{font:italic clamp(21px,2vw,30px)/1.25 Georgia;margin-bottom:17px}
+.folio h3{font:500 clamp(26px,3vw,46px)/1.1 var(--display);letter-spacing:-.015em;margin:12px 0}
+.folio .paper p{font:clamp(16px,1.3vw,20px)/1.55 var(--reading);margin:0 0 16px;text-wrap:pretty}
+.folio .paper p.question{font:var(--script);margin-bottom:17px}
 .folio .paper svg{width:min(100%,335px);height:auto;stroke:#624025;stroke-width:1.4;fill:none;margin:12px auto}
-.folio figcaption{font:italic 15px Georgia;color:#7f5730}
-.folio .paper a,.folio .paper a:hover{color:#623a1b!important;width:fit-content;text-underline-offset:4px;font:italic 16px Georgia}
+.folio figcaption{font:italic 15px var(--reading);color:#7f5730}
+.folio .paper a,.folio .paper a:hover{color:#623a1b!important;width:fit-content;text-underline-offset:4px;font:italic 16px var(--reading)}
 .folio .paper a:focus-visible{outline-color:#6a461d!important}
 
 
 .turn{display:flex;align-items:center;justify-content:center;gap:27px;color:#efd4a4;margin-top:14px}
-.turn output{font:13px Georgia;letter-spacing:.13em}
+.turn output{font:13px var(--reading);letter-spacing:.13em}
 #gallery .turn.closing [data-turn="1"]{display:none}
 .turn.closing output{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .folio .paper.epilogue{align-items:center;text-align:center}
-.folio .paper.epilogue h3{font:normal clamp(24px,min(2.45vw,4.4dvh),39px)/1.5 "Segoe Script","Snell Roundhand","URW Chancery L",cursive;letter-spacing:-.035em;color:#633a1a;margin:0 0 20px}
+.folio .paper.epilogue h3{font:400 clamp(30px,min(2.65vw,5.2dvh),40px)/1.4 var(--hand);letter-spacing:-.015em;color:#633a1a;margin:0 0 20px}
 .folio .paper.epilogue p{font-style:italic;font-size:clamp(18px,1.48vw,23px);line-height:1.6;max-width:30ch;text-wrap:balance;margin:0 0 22px}
 #gallery .epilogue [data-restart]{font-size:16px;color:#855227;text-decoration:underline;text-decoration-color:#b4824677;text-underline-offset:6px}
 #gallery .epilogue [data-restart]:hover{color:#492609;text-decoration-color:currentColor}
@@ -85,12 +85,12 @@ body.meeting #guide{color:#fff3d5}
 }
 #gallery .board{aspect-ratio:1.12;position:relative;border:8px solid #644027;box-shadow:0 0 0 1px #d4a366,0 0 0 6px #3c261a,0 0 0 7px #97704a,inset 0 0 45px #0007,0 20px 44px #05090755;background:radial-gradient(ellipse at 46% 32%,#395448,#152821);color:#f2f1dc}
 .board svg{width:100%;height:100%;stroke:#dae0cc94;stroke-width:.42;position:absolute;inset:0}
-#gallery .board button{position:absolute;min-height:0;transform:translate(-50%,-50%);border-radius:100%;border:1.6px solid #ebe9d1;width:14%;aspect-ratio:1;color:#fffbed;font:italic clamp(18px,2.3vw,31px) Georgia;background:#254338;box-shadow:0 0 3px #edf2de77}
-.board button:after{content:attr(data-label);position:absolute;top:104%;font:italic clamp(12px,1.1vw,17px) Georgia;background:#254038;color:#f8f7e7;padding:1px 4px;white-space:nowrap}
+#gallery .board button{position:absolute;min-height:0;transform:translate(-50%,-50%);border-radius:100%;border:1.6px solid #ebe9d1;width:14%;aspect-ratio:1;color:#fffbed;font:italic clamp(18px,2.3vw,31px) var(--reading);background:#254338;box-shadow:0 0 3px #edf2de77}
+.board button:after{content:attr(data-label);position:absolute;top:104%;font:italic clamp(12px,1.1vw,17px) var(--reading);background:#254038;color:#f8f7e7;padding:1px 4px;white-space:nowrap}
 #gallery .board button:is(:hover,[aria-pressed=true]){border-color:#ffd588;color:#ffd588;background:#453c29}
 .board line.path{stroke:#f6ce83;stroke-width:.95;stroke-dasharray:100;animation:chalkPath .75s both}
 @keyframes chalkPath{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-.route{min-height:3.2em;display:block;color:#f8d49a;font:italic 19px/1.45 Georgia}
+.route{min-height:3.2em;display:block;color:#f8d49a;font:italic 19px/1.45 var(--reading)}
 #gallery .reset{color:#e0c090}
 @keyframes arrive{from{opacity:0;translate:0 6px}to{opacity:1;translate:0}}
 @media(max-width:850px),(max-aspect-ratio:1/1){
@@ -132,7 +132,7 @@ body.meeting #guide{color:#fff3d5}
 .folio .paper{visibility:hidden;min-width:0;grid-row:1;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow-wrap:anywhere}
 .folio .illustration{grid-column:1;transform-origin:right center;--fold:rotateY(180deg)}
 .folio .description{grid-column:2;transform-origin:left center;--fold:rotateY(-180deg)}
-.folio .byline{font:italic 17px Georgia;margin:4px 0 clamp(12px,2dvh,20px)}
+.folio .byline{font:italic 17px var(--reading);margin:4px 0 clamp(12px,2dvh,20px)}
 .folio .paper:is(.open-page,.underneath,.lifting,.landing){visibility:visible}
 .folio[aria-busy] .paper{pointer-events:none}
 .folio .paper:is(.lifting,.landing){z-index:2;animation:liftPrintedPage var(--pace) var(--ease) both;will-change:transform}
@@ -149,7 +149,7 @@ body.meeting #guide{color:#fff3d5}
  .folio h3{font-size:clamp(26px,min(3vw,5.1dvh),46px);text-wrap:balance}
  .folio .paper svg{width:min(100%,39dvh,335px)}
  .folio .paper p{font-size:clamp(16px,min(1.3vw,2.22dvh),20px);line-height:1.5;margin-bottom:clamp(10px,1.8dvh,16px)}
- .folio .paper p.question{font-size:clamp(21px,min(2vw,3.33dvh),30px);line-height:1.23;margin-bottom:clamp(11px,1.9dvh,17px)}
+ .folio .paper p.question{margin-bottom:clamp(11px,1.9dvh,17px)}
 }
 @media(min-width:851px) and (aspect-ratio>1/1) and (max-height:740px){
  #gallery[data-room=atelier] .bar,#gallery[data-room=atelier] .base{min-height:50px;padding-block:3px}
