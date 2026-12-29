@@ -123,6 +123,18 @@ body.meeting #guide{color:#fff3d5}
 #gallery .tabs button{inset:auto} #gallery .bar button:focus:not(:focus-visible){outline:none} #gallery .artwork button.part{bottom:auto;right:auto} #gallery .board button{right:auto;bottom:auto} #gallery[open]{min-width:0} #gallery .bar b{pointer-events:none}
 @media(min-width:851px) and (min-aspect-ratio:1/1){.wall{grid-template-columns:minmax(0,min(46vw,max(400px,100vh - 266px),622px)) minmax(0,514px)}}
 
+/* The cabinet sets the row height. Only the open drawer's text can scroll. */
+@media(min-width:851px) and (aspect-ratio>1/1){
+ #gallery[data-room=study] .wall>div:last-child{
+  align-self:stretch;contain:size;display:flex;flex-direction:column;justify-content:center
+ }
+ #gallery[data-room=study] .exhibit{
+  flex:0 1 340px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none
+ }
+ #gallery[data-room=study] .exhibit::-webkit-scrollbar{display:none}
+ #gallery[data-room=study] .entry h3{margin-top:0}
+}
+
 /* Overlapping pages reserve the tallest spread's space, even when it is closed. */
 #gallery[data-room=atelier] .base{flex-shrink:0}
 #gallery[data-room=atelier] .room{width:min(92%,1080px);padding:clamp(10px,2dvh,28px) 0}

@@ -77,6 +77,12 @@ function showItem(key,index){
  chosen=index
  gallery.querySelectorAll('[data-select]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.select===index)))
  const exhibit=gallery.querySelector('.exhibit')
+ if(key==='study'){
+  exhibit.tabIndex=0
+  exhibit.setAttribute('role','region')
+  exhibit.setAttribute('aria-label',entry.label)
+  exhibit.scrollTop=0
+ }
  exhibit.innerHTML='<article class="entry"><h3>'+escapeText(entry.title)+'</h3>'+(entry.date?'<span class="meta">'+escapeText(entry.date)+'</span>':'')+'<p>'+escapeText(entry.body)+'</p><p>'+escapeText(entry.note)+'</p>'+(entry.url?link('View on GitHub',entry.url):'')+(key==='study'&&index===3?contact():'')+'</article>'
 }
 function plate(i){
